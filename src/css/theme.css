@@ -1,0 +1,93 @@
+/* Theme and Color Scheme */
+
+h1 {
+    margin-bottom: 5px;
+    background: linear-gradient(45deg, #ffd700, #ffed4e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 2em;
+}
+
+h3 {
+    color: #ffd700;
+    margin-top: 0;
+    font-size: 1.3em;
+}
+
+h4 {
+    color: #4ECDC4;
+    margin-top: 0;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+label {
+    font-size: 14px;
+    color: #ffd700;
+    font-weight: bold;
+}
+
+input[type="range"] {
+    width: 150px;
+    accent-color: #ffd700;
+}
+
+input[type="number"] {
+    width: 70px;
+    padding: 8px;
+    border: 2px solid #ffd700;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    text-align: center;
+    font-weight: bold;
+}
+
+button {
+    padding: 12px 25px;
+    background: linear-gradient(45deg, #ffd700, #ffed4e);
+    border: none;
+    border-radius: 10px;
+    color: #1a1a2e;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+}
+
+.step {
+    margin: 15px 0;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    border-left: 3px solid #4ECDC4;
+}
+
+code {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: #ffed4e;
+    font-family: 'Courier New', monospace;
+}
+
+/* Sacred Geometry Phase Colors */
+:root {
+    --color-vesica: #FFB3B3;
+    --color-seed: #4ECDC4;
+    --color-egg: #45B7D1;
+    --color-flower: #FFD700;
+    --color-tree: #9B59B6;
+    --color-forest: #E67E22;
+    --color-cosmos: #E74C3C;
+}

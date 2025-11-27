@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower of Life - Authentic Sacred Geometry</title>
+
+    <!-- External CSS stylesheets -->
+    <link rel="stylesheet" href="src/css/layout.css">
+    <link rel="stylesheet" href="src/css/theme.css">
+</head>
+<body>
+    <div class="container">
+        <h1>The Flower of Life</h1>
+        <p class="subtitle">Authentic Sacred Geometry - 19 Circles Pattern</p>
+
+        <div class="phase-indicator" id="phaseIndicator">
+            <strong>Current Phase:</strong> <span id="currentPhase">Complete Flower of Life (19 circles)</span>
+            <div style="margin-top: 10px;">
+                <label style="margin-right: 15px;">
+                    <input type="radio" name="animationMode" value="recursive" checked> Recursive Discovery
+                </label>
+                <label style="margin-right: 15px;">
+                    <input type="radio" name="animationMode" value="level"> Level by Level
+                </label>
+                <button onclick="restartAnimation()" style="margin-left: 20px; padding: 8px 15px; background: #4ECDC4; color: white; border: none; border-radius: 5px; cursor: pointer;">Restart</button>
+                <button onclick="stopAnimation()" style="padding: 8px 15px; background: #FF6B6B; color: white; border: none; border-radius: 5px; cursor: pointer;">Stop</button>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="canvas" width="1000" height="1000"></canvas>
+        </div>
+
+        <div class="canvas-container" style="padding: 15px 30px;">
+            <canvas id="infoCanvas" width="1000" height="120"></canvas>
+        </div>
+
+        <div class="sacred-info">
+            <div class="info-card">
+                <h4>Vesica Piscis</h4>
+                <p>Two overlapping circles of equal radius, creating the fundamental "lens" shape. The foundation of all sacred geometry.</p>
+            </div>
+
+            <div class="info-card">
+                <h4>Seed of Life</h4>
+                <p>Seven circles total: one central circle surrounded by six circles, each centered on the circumference of the central circle.</p>
+            </div>
+
+            <div class="info-card">
+                <h4>Egg of Life</h4>
+                <p>The next iteration, adding 6 more circles at the outer intersection points of the Seed of Life, totaling 13 circles.</p>
+            </div>
+
+            <div class="info-card">
+                <h4>Flower of Life</h4>
+                <p>The complete pattern with 19 circles, representing the blueprint of creation and containing all sacred geometric forms.</p>
+            </div>
+        </div>
+
+        <div class="algorithm-info">
+            <h3>Mathematical Foundation of Sacred Geometry</h3>
+
+            <div class="step">
+                <strong>Circle Intersection Mathematics:</strong> Given two circles with centers (x₁,y₁) and (x₂,y₂), both with radius r, their intersection points are calculated using the formula:
+                <br><code>d = √[(x₂-x₁)² + (y₂-y₁)²]</code>
+                <br>Where intersection points exist when <code>0 < d < 2r</code> (circles overlap but don't coincide).
+            </div>
+
+            <div class="step">
+                <strong>Sacred Geometry Phase Coloring:</strong> Our implementation uses a geometric ring structure for consistent phase coloring:
+                <br>• Level 0: 1 circle (center) → Vesica phase
+                <br>• Level n≥1: 6n circles per ring → Seed, Egg, Flower, Tree, Forest, Cosmos phases
+                <br>• Cumulative total formula: 3n² + 3n + 1 circles through level n
+                <br>• This differs from traditional counts (7, 13, 19) but ensures all circles in each geometric level share the same phase color, respecting the algorithmic discovery pattern while avoiding arbitrary color cycling.
+            </div>
+
+            <div class="step">
+                <strong>Intersection Point Formula:</strong> For two intersecting circles, the exact intersection coordinates are:
+                <br><code>a = (r₁² - r₂² + d²) / (2d)</code>
+                <br><code>h = √(r₁² - a²)</code>
+                <br><code>P₁,P₂ = (x₁ + a(x₂-x₁)/d ± h(y₂-y₁)/d, y₁ + a(y₂-y₁)/d ∓ h(x₂-x₁)/d)</code>
+            </div>
+
+            <h3>Recursive Programming Implementation</h3>
+
+            <div class="step">
+                <strong>Base Case:</strong> Start with single center circle. When only 1 circle exists, place 6 circles around it using polar coordinates:
+                <br><code>for i in 0..5: (x,y) = (centerX + r·cos(i·π/3), centerY + r·sin(i·π/3))</code>
+            </div>
+
+            <div class="step">
+                <strong>Recursive Case:</strong> For each pair of existing circles (i,j), find their intersection points using the mathematical formula above. Attempt to place circles at each intersection point, subject to:
+                <br>• Duplicate prevention (tolerance-based position checking)
+                <br>• Canvas boundary constraints
+                <br>• Natural geometric validity
+            </div>
+
+            <div class="step">
+                <strong>Termination Condition:</strong> Recursion naturally terminates when no new valid intersection points can be found - either all intersections produce duplicates or fall outside canvas bounds. This creates organic pattern completion without artificial limits.
+            </div>
+
+            <div class="step">
+                <strong>Algorithm Complexity:</strong> Each recursive call examines O(n²) circle pairs where n is current circle count. The pattern grows until geometric constraints prevent new placements, typically reaching 50-200+ circles depending on canvas size.
+            </div>
+
+            <p><strong>Key Advantages of Recursive Approach:</strong></p>
+            <ul>
+                <li><code>Mathematical purity</code>: Follows authentic intersection geometry without hardcoded rules</li>
+                <li><code>Natural emergence</code>: Patterns emerge organically from geometric relationships</li>
+                <li><code>Self-terminating</code>: Stops automatically when geometry exhausts possibilities</li>
+                <li><code>Scalable discovery</code>: Finds patterns beyond traditional 19-circle limitation</li>
+                <li><code>Authentic construction</code>: Mirrors how sacred geometry was originally created by hand</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- External JavaScript modules (ES6 modules) -->
+    <script type="module" src="src/js/app.js"></script>
+</body>
+</html>

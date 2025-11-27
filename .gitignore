@@ -1,0 +1,11 @@
+# Old single-file version (preserved for reference during migration)
+flower_of_life.html.bak
+
+# Node modules (if ever added)
+node_modules/
+npm-debug.log
+
+# OS files
+.DS_Store
+.env
+*.log
